@@ -9,11 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip StandBy
+      - name: Unzip and Fix Settings.kt JVM clash
         run: |
+          rm -rf app gradle build.gradle.kts gradle.properties settings.gradle.kts README.md temp_extract
           unzip -o "iOSStandBy-v1.0.zip" -d temp_extract
           FOLDER=$(find temp_extract -maxdepth 2 -name "settings.gradle.kts" -exec dirname {} \; | head -n 1)
           cp -rn "$FOLDER"/* .
+          sed -i 's/fun set\([A-Z]\)/fun update\1/g' app/src/main/java/com/h850xrev/standby/Settings.kt
+          sed -i 's/\.set\([A-Z]\)/\.update\1/g' app/src/main/java/com/h850xrev/standby/*.kt app/src/main/java/com/h850xrev/standby/*/*.kt 2>/dev/null || true
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
