@@ -16,6 +16,7 @@ jobs:
           FOLDER=$(find temp_extract -maxdepth 2 -name "settings.gradle.kts" -exec dirname {} \; | head -n 1)
           cp -rn "$FOLDER"/* .
           sed -i 's/fun set\([A-Z]\)/fun apply\1/g' app/src/main/java/com/h850xrev/standby/Settings.kt
+          sed -i 's/setAccent(/applyAccent(/g' app/src/main/java/com/h850xrev/standby/Settings.kt
           sed -i 's/Settings\.set\([A-Z]\)/Settings.apply\1/g' app/src/main/java/com/h850xrev/standby/*.kt app/src/main/java/com/h850xrev/standby/*/*.kt 2>/dev/null || true
       - name: Set up JDK 17
         uses: actions/setup-java@v4
